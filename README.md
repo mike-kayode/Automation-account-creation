@@ -129,7 +129,7 @@ The tests cover exact workflow configuration, `$Manager` plus five digits passwo
 ## Local data
 
 - `database/worker.db` is the authoritative SQLite source and is ignored by Git.
-- `reports/report.csv` is the append-only completed-account report with columns `MT5 Number,Password,Leverage,Account Nickname`; it is ignored by Git. `screenshots/` is reserved for manual-review captures and is ignored by Git.
+- `reports/` is included in Git with a placeholder so it is present after cloning. The worker creates `reports/report.csv` on first use; that credential-bearing CSV is ignored by Git. Its columns are `MT5 Number,Password,Leverage,Account Nickname`. `screenshots/` is reserved for manual-review captures and is ignored by Git.
 - `browser_profile/` and `logs/` are reserved for later phases and are ignored by Git.
 
 The database tables are `batches`, `jobs`, `created_accounts`, and `events`. A created account is inserted only after external account-list reconciliation finds exactly one new MT5 identifier. Submission errors are treated as uncertain and become `MANUAL_REVIEW`; the worker never automatically clicks Create again.
