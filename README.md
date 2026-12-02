@@ -31,8 +31,10 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
 
-If you do not already have `.env`, copy `.env.example` to `.env`. Set
-`ENCRYPTION_KEY` in `.env` to a locally generated Fernet key when using encrypted job data:
+If you do not already have `.env`, copy `.env.example` to `.env`. A valid
+`ENCRYPTION_KEY` is required before processing any jobs, including in
+`TEST_MODE`, because generated passwords are encrypted in the local database.
+Generate a Fernet key locally and set it in `.env`:
 
 Windows:
 
@@ -47,6 +49,8 @@ python3 -c "from services.encryption_service import EncryptionService; print(Enc
 ```
 
 Keep the key private and never commit `.env`.
+Keep using the same key with an existing `database/worker.db`; if starting
+fresh on another machine, its new database can use a newly generated key.
 
 ## Account configuration
 
